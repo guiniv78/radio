@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<title>Mi radio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi radio">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap">
+<style>
+*{box-sizing:border-box}
+html{background:#2a1208}
+body{margin:0;color:#fff;font:600 20px/1.25 -apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%;min-height:100vh;
+background:#6b3214 repeating-linear-gradient(91deg,rgba(35,12,2,.22) 0 3px,rgba(0,0,0,0) 3px 11px,rgba(255,190,120,.07) 11px 14px,rgba(0,0,0,0) 14px 27px)}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none}
+button:focus-visible{outline:5px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+#frente{position:-webkit-sticky;position:sticky;top:0;z-index:2;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 16px;background:#54240d linear-gradient(#8a451e,#4a1e0a);box-shadow:0 8px 16px rgba(0,0,0,.5)}
+#frente>div{max-width:1000px;margin:auto}
+#vidrio{position:relative;height:232px;border-radius:26px;border:9px solid #d9ab52;border-color:#f3d590 #b8842f #8f621d #d9ab52;background:#2b1406;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.6)}
+#escena{position:absolute;left:0;top:0;width:100%;height:100%;filter:brightness(.62);transition:filter .5s}
+.viva #escena{filter:none}
+#letras{position:absolute;left:22px;right:212px;top:16px;color:#2b1004}
+#que{font:400 40px/1.02 "Alfa Slab One",Rockwell,Georgia,serif}
+#cual{font-size:21px;font-weight:800;margin-top:6px}
+#como{font-size:19px;font-weight:700;margin-top:4px}
+body:not(.viva) #letras{color:#fff}
+#cuadro{position:absolute;left:0;right:0;bottom:0;height:46px;background:#2b1004;overflow:hidden}
+#cuadro i{position:absolute;bottom:0;width:3px;background:#e9b658;height:14px}
+#cuadro i.l{height:27px}
+#aguja{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:#ff3b22;border-radius:3px;left:4%;transition:left .9s cubic-bezier(.3,1.3,.5,1)}
+#abajo{display:flex;justify-content:center;gap:12px;margin-top:14px;align-items:stretch}
+#sello{position:absolute;right:16px;top:8px;width:164px;height:164px;border-radius:50%;background:#fff0b8}
+#sello svg{display:block;width:84%;height:84%;margin:8%}
+body:not(.viva) #sello{opacity:.75}
+#nota{margin-top:8px;text-align:center;font-size:19px;color:#ffdf9c}
+#abajo button{flex:1 1 0;max-width:220px;min-height:68px;border-radius:16px;font-size:21px;font-weight:800;color:#2b1004;padding:4px 8px;background:#f3e3bd linear-gradient(#fff6df,#dcc48e);box-shadow:0 7px 0 #8d7340,0 10px 10px rgba(0,0,0,.45)}
+#abajo #parar{font-size:23px}
+#abajo #parar.rojo{color:#fff;background:#d01f1f linear-gradient(#ee4338,#b31515);box-shadow:0 7px 0 #6d0a0a,0 10px 10px rgba(0,0,0,.45)}
+#abajo button:active{transform:translateY(5px);box-shadow:0 2px 0 #55300f}
+#abajo button:disabled{opacity:.55}
+main{max-width:1032px;margin:auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+h2{margin:4px 0 12px;font:400 25px/1.1 "Alfa Slab One",Rockwell,Georgia,serif;color:#ffdf9c}
+.g+h2{margin-top:24px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.e{position:relative;border-radius:20px;color:#fff;padding:12px 8px 12px;text-align:center;border-top:3px solid rgba(255,255,255,.45);box-shadow:0 9px 0 rgba(20,6,0,.75),0 13px 12px rgba(0,0,0,.4);transition:transform .1s,box-shadow .1s}
+.e em{display:block;width:136px;height:136px;margin:0 auto 8px;border-radius:50%;background:#fff0b8;box-shadow:inset 0 0 0 5px #d9ab52}
+.e em svg{display:block;width:76%;height:76%;padding-top:12%;margin:0 auto;box-sizing:content-box}
+.e b{display:block;font-size:24px;line-height:1.08}
+.e span{display:block;margin-top:3px;font-size:18px}
+.e i{position:absolute;right:12px;top:12px;width:22px;height:22px;border-radius:50%;background:#1c0b04;border:3px solid #d9ab52}
+.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+#vermas{display:block;width:100%;min-height:68px;margin:26px 0 20px;border-radius:16px;font-size:23px;font-weight:800;color:#2b1004;background:#f3e3bd linear-gradient(#fff6df,#dcc48e);box-shadow:0 7px 0 #8d7340}
+#balas{height:26px;margin-top:16px;border-radius:5px;background:#4a1f0a;border:solid #2b1004;border-width:2px 0;position:relative;overflow:hidden}
+#balas::before{content:"";position:absolute;left:0;right:0;top:2px;bottom:2px;background:repeating-linear-gradient(90deg,#8f621d 0 2px,#ffe08a 2px 5px,#d9a032 5px 9px,#8f621d 9px 11px,rgba(0,0,0,0) 11px 16px)}
+#balas::after{content:"";position:absolute;left:0;right:0;top:9px;height:6px;background:#6b3214}
+.e.on,.e:active{transform:translateY(7px);box-shadow:0 2px 0 rgba(20,6,0,.75)}
+.e.on{outline:5px solid #ffd96b}
+.e.on i{background:#ffe27a;box-shadow:0 0 16px 6px rgba(255,214,90,.85)}
+@media(max-width:600px){body{font-size:18px}#vidrio{height:200px}#letras{left:14px;right:126px;top:12px}#sello{width:112px;height:112px;right:8px;top:12px}#que{font-size:28px}#cual{font-size:17px}#como{font-size:16px}#abajo{gap:10px;flex-wrap:wrap}#abajo button{font-size:17px;min-height:60px;flex-basis:28%}#abajo #parar{font-size:18px}#nota{font-size:16px}.g{gap:18px 12px}.e em{width:112px;height:112px}.e b{font-size:19px}.e span{font-size:16px}.tres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px) and (orientation:landscape){body{display:flex;align-items:flex-start}#frente{width:46%;height:100vh;display:flex;align-items:center}#frente>div{width:100%}main{width:54%;margin:0}.e b{font-size:21px}.e span{font-size:17px}.e em{width:120px;height:120px}#vidrio{height:340px}#letras{right:22px}#sello{width:150px;height:150px;top:auto;bottom:54px}#abajo{flex-wrap:wrap}#abajo button{flex-basis:28%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="frente"><div>
+<div id="vidrio"><svg id="escena" viewBox="0 0 700 250" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
+<div id="sello" aria-hidden="true"></div>
+<div id="letras"><div id="que">Mi radio</div><div id="cual"></div><div id="como" role="status">Toca un botón</div></div>
+<div id="cuadro" aria-hidden="true"><div id="aguja"></div></div></div>
+<div id="abajo"><button id="antes" type="button" hidden>Capítulo anterior</button><button id="parar" type="button" disabled>PAUSA</button><button id="sigue" type="button" hidden>Capítulo siguiente</button><button id="menos" type="button" hidden>Volumen −</button><button id="mas" type="button" hidden>Volumen +</button></div>
+<div id="balas" aria-hidden="true"></div>
+<div id="nota">Volumen: usa los botones de un lado del iPad</div>
+</div></div>
+<main><h2>Radionovelas</h2><div class="g" id="novelas"></div><h2>Estaciones en vivo</h2><div class="g tres" id="radios"></div><button id="vermas" type="button" aria-expanded="false">Más estaciones</button><div class="g tres" id="otras" hidden></div></main>
+<audio id="a" preload="none"></audio>
+<script>
+(function(){
+function p3(n){return ('00'+n).slice(-3)}
+var IA='https://archive.org/download/';
+var novelas=[
+ {id:'porfirio',e:'porfirio',n:'Porfirio Cadena',d:'El Ojo de Vidrio',c:'#7a2e0e',max:221,saltar:[],url:function(k){return IA+'porfirio-cadena/Episodio-'+p3(k)+'.mp3'}},
+ {id:'kaliman',e:'kaliman',n:'Kalimán',d:'Los Lobos Humanos',c:'#4b2a8c',max:94,saltar:[],url:function(k){return IA+'kaliman-los-lobos-humanos/'+encodeURIComponent('Kalimán - Los lobos humanos Cap '+p3(k)+'.mp3')}}
+];
+novelas[0].saltar=[169];novelas[1].saltar=[31];
+var Z='https://stream.zeno.fm/',W='https://streamingcwsradio30.com';
+var radios=[
+ {id:'ranchito',e:'bandera',n:'Radio Ranchito',d:'Morelia 102.5',c:'#b3202a',u:['https://ranchito.b-cdn.net/stream',W+':7005/stream.mp3']},
+ {id:'mty1050',e:'gallo',n:'La Ranchera',d:'Monterrey 1050',c:'#0b5fa5',u:[W+'/8242/stream']},
+ {id:'mty901',e:'tren',n:'La Ranchera 90.1',d:'Monterrey',c:'#14702f',u:[W+'/8236/stream']},
+ {id:'apatzingan',e:'nopal',n:'La Ranchera 98.3',d:'Apatzingán',c:'#a34700',u:[Z+'191he4yrzv8uv']},
+ {id:'zamorana',e:'fresa',n:'La Zamorana',d:'Zamora 103.9',c:'#a01c6b',u:[Z+'pscbnbk7sk8uv']},
+ {id:'candela',e:'fuego',n:'Candela',d:'Zamora 94.1',c:'#006d72',u:[Z+'9t73skxn8k8uv']},
+ {id:'nortenisima',e:'acordeon',n:'Norteñísima',d:'Monterrey',c:'#5a4300',mas:1,u:[Z+'eqwa6e9p7yzuv']},
+ {id:'bgrande',e:'b',n:'La B Grande',d:'México 1220',c:'#26358f',mas:1,u:['https://s2.mexside.net/8024/stream']},
+ {id:'educacion',e:'libro',n:'Radio Educación',d:'México 1060',c:'#3f4a52',mas:1,u:['https://s2.mexside.net/8172/stream']}
+];
+
+var D='#3b1606',M='#a5501a';
+var suelo='<path d="M300 210Q430 120 560 190T700 160V250H300z" fill="'+M+'"/><path d="M0 206Q350 176 700 202V250H0z" fill="'+D+'"/>';
+var dib={
+ nada:'<path d="M22 200Q28 156 76 148H124Q172 156 178 200z" fill="#c9a26a"/><path d="M50 154L142 200M150 154L58 200" stroke="#5a2a10" stroke-width="20"/><path d="M50 154L142 200M150 154L58 200" stroke="#f0c04a" stroke-width="12" stroke-dasharray="5 6"/><path d="M62 80H138V112Q134 150 100 156 66 150 62 112z" fill="#c07a44"/><path d="M0 72Q24 98 100 98T200 72Q178 50 140 58L122 12Q100 -2 78 12L60 58Q22 50 0 72z" fill="#d9ab52"/><path d="M59 58Q100 72 141 58L137 46Q100 58 63 46z" fill="#8a1c1c"/><circle cx="82" cy="112" r="5" fill="#2b1004"/><circle cx="118" cy="112" r="5" fill="#2b1004"/><path d="M100 126Q80 118 58 142 82 150 100 134 118 150 142 142 120 118 100 126z" fill="#2b1004"/>',
+ porfirio:'<path d="M28 200Q34 160 78 152H122Q166 160 172 200z" fill="#3b1606"/><path d="M66 154L100 186 134 154 122 142H78z" fill="#c4241e"/><path d="M62 78H138V112Q134 150 100 156 66 150 62 112z" fill="#c9824a"/><path d="M112 78H138V112Q134 150 100 156 122 128 112 78z" fill="#a9622f"/><path d="M4 66Q26 90 100 90T196 66Q182 44 148 54L134 16Q100 0 66 16L52 54Q18 44 4 66z" fill="#4a1c08"/><path d="M53 52Q100 68 147 52L143 40Q100 54 57 40z" fill="#e9b658"/><path d="M68 97L92 101M132 97L108 101" stroke="#2b1004" stroke-width="6" stroke-linecap="round"/><ellipse cx="81" cy="110" rx="10" ry="6" fill="#fff"/><circle cx="82" cy="110" r="4.500" fill="#2b1004"/><circle cx="118" cy="110" r="11" fill="#e8fbff" stroke="#2b1004" stroke-width="2"/><circle cx="118" cy="110" r="5.500" fill="#1c9cc4"/><circle cx="114" cy="106" r="3" fill="#fff"/><path d="M100 108L94 125H105" stroke="#7a3d18" stroke-width="4" fill="none"/><path d="M100 129Q84 123 68 141Q86 145 100 135 114 145 132 141 116 123 100 129z" fill="#2b1004"/>',
+ kaliman:'<path d="M32 200Q38 160 80 152H120Q162 160 168 200z" fill="#f7f3ea"/><path d="M84 146H116L100 182z" fill="#b87842"/><path d="M64 86H136V112Q132 148 100 156 68 148 64 112z" fill="#c98a52"/><path d="M114 86H136V112Q132 148 100 156 122 130 114 86z" fill="#aa6c38"/><path d="M52 92Q38 34 100 18 162 34 148 92 100 66 52 92z" fill="#fff"/><path d="M100 18Q128 48 148 92 126 76 100 74 78 44 100 18zM56 60Q78 40 100 74" fill="#d9d2c4"/><circle cx="100" cy="62" r="11" fill="#7a35c9" stroke="#e9b658" stroke-width="4"/><path d="M70 102L92 105M130 102L108 105" stroke="#2b1004" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="114" r="5" fill="#1c5fc4"/><circle cx="118" cy="114" r="5" fill="#1c5fc4"/><path d="M100 112L95 127H105M88 139H112" stroke="#7a3d18" stroke-width="4" fill="none"/>',
+ bandera:'<path d="M30 14V194" stroke="#7a4a1c" stroke-width="10" stroke-linecap="round"/><circle cx="30" cy="14" r="9" fill="#e9b658"/><path d="M36 30Q62 18 86 30V134Q62 122 36 134z" fill="#0b7a45"/><path d="M86 30Q112 42 138 30V134Q112 146 86 134z" fill="#fff"/><path d="M138 30Q164 18 190 30V134Q164 122 138 134z" fill="#d11f2d"/><path d="M92 96Q112 122 132 96" stroke="#2c8a3c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M112 58Q96 52 95 80 104 94 114 98 128 88 129 66 118 72 118 64L124 60 116 54z" fill="#8a5320"/>',
+ gallo:'<path d="M78 120Q34 128 18 92 8 58 34 34 32 62 48 74 40 44 62 26 58 60 74 84z" fill="#0f6b52"/><path d="M78 124Q46 122 34 94 30 72 40 62 48 88 78 98z" fill="#e08a1a"/><path d="M60 104Q92 116 108 74 114 48 134 44 158 46 156 74 156 98 154 116 144 158 104 160 68 156 60 104z" fill="#b8321a"/><path d="M108 74Q114 48 134 44 158 46 156 74L158 98 146 90 138 106 126 92 114 104z" fill="#f0a92c"/><path d="M80 116Q104 104 128 118 122 144 96 142 82 136 80 116z" fill="#6d1a10"/><path d="M114 48Q108 26 122 32 124 12 136 26 146 10 150 30 164 24 156 50 136 40 114 48z" fill="#e01f2b"/><path d="M155 58L180 68 155 76z" fill="#f2c02e"/><path d="M148 76Q164 82 156 102 144 96 148 76z" fill="#e01f2b"/><circle cx="142" cy="62" r="6" fill="#1c0b04"/><path d="M96 158V188M82 190H108M96 188L84 180M120 156V188M106 190H134M120 188L132 180" stroke="#d98a14" stroke-width="7" fill="none" stroke-linecap="round"/>',
+ tren:'<g fill="#cfc4b2"><circle cx="146" cy="24" r="16"/><circle cx="118" cy="16" r="13"/><circle cx="94" cy="24" r="10"/></g><path d="M136 78L130 44H168L160 78z" fill="#1c1a1a"/><path d="M66 78H172Q184 96 172 132H66z" fill="#2e2b2b"/><path d="M10 50H76V60H70V132H16V60H10z" fill="#b3202a"/><path d="M26 70H58V98H26z" fill="#ffe08a"/><path d="M92 78V132M122 78V132" stroke="#e9b658" stroke-width="6"/><path d="M98 78Q98 60 110 60T122 78z" fill="#e9b658"/><circle cx="178" cy="92" r="10" fill="#ffe08a" stroke="#1c1a1a" stroke-width="4"/><path d="M8 130H176L196 166H160V146H8z" fill="#b3202a"/><g fill="#1c1a1a" stroke="#e9b658" stroke-width="5"><circle cx="42" cy="158" r="23"/><circle cx="96" cy="158" r="23"/><circle cx="142" cy="164" r="16"/></g><path d="M2 186H198" stroke="#7a4a1c" stroke-width="8"/>',
+ nopal:'<g fill="#2c8a3c"><ellipse cx="100" cy="146" rx="30" ry="46"/><ellipse cx="58" cy="94" rx="24" ry="36" transform="rotate(-28 58 94)"/><ellipse cx="142" cy="94" rx="24" ry="36" transform="rotate(28 142 94)"/><ellipse cx="100" cy="66" rx="22" ry="34"/></g><g fill="#d3202c"><circle cx="100" cy="28" r="10"/><circle cx="36" cy="58" r="10"/><circle cx="164" cy="58" r="10"/><circle cx="76" cy="62" r="8"/><circle cx="124" cy="62" r="8"/></g><path d="M92 130V142M108 150V162M96 170V180M54 88V98M146 88V98M98 60V70" stroke="#fff3d6" stroke-width="4"/><path d="M40 190H160" stroke="#3b1606" stroke-width="8"/>',
+ fresa:'<path d="M100 188C40 160 24 104 44 74 62 50 138 50 156 74 176 104 160 160 100 188z" fill="#dc1f2e"/><path d="M100 188C160 160 176 104 156 74 150 66 140 62 128 60 146 112 128 160 100 188z" fill="#a81320"/><path d="M100 60L52 40 60 72 38 84 74 88 100 108 126 88 162 84 140 72 148 40z" fill="#2c8a3c"/><path d="M100 60Q98 34 112 16" stroke="#2c8a3c" stroke-width="9" fill="none" stroke-linecap="round"/><g fill="#ffe27a"><circle cx="66" cy="112" r="4"/><circle cx="100" cy="126" r="4"/><circle cx="134" cy="112" r="4"/><circle cx="82" cy="146" r="4"/><circle cx="118" cy="146" r="4"/><circle cx="100" cy="166" r="4"/></g>',
+ fuego:'<path d="M104 10C116 52 164 74 160 128 158 168 130 190 100 190 68 190 42 168 42 130 42 102 62 88 66 60 80 70 86 82 86 96 104 74 110 44 104 10z" fill="#e3301c"/><path d="M106 72C112 98 136 108 134 142 132 170 118 184 100 184 80 184 66 168 68 146 70 126 82 122 84 108 94 114 98 122 98 130 108 114 110 94 106 72z" fill="#ff9a1f"/><path d="M102 126C106 142 118 146 116 162 114 176 108 182 100 182 90 182 84 174 84 164 84 150 98 146 102 126z" fill="#ffe680"/>',
+ acordeon:'<path d="M18 54L58 44V164L18 154zM182 54L142 44V164L182 154z" fill="#b3202a"/><path d="M58 44L70 56 84 46 100 58 116 46 130 56 142 44V164L130 152 116 162 100 150 84 162 70 152 58 164z" fill="#fff3d6"/><path d="M70 56V152M84 46V162M100 58V150M116 46V162M130 56V152" stroke="#3b1606" stroke-width="4"/><g fill="#fff"><circle cx="38" cy="74" r="6"/><circle cx="38" cy="94" r="6"/><circle cx="38" cy="114" r="6"/><circle cx="38" cy="134" r="6"/><circle cx="162" cy="74" r="6"/><circle cx="162" cy="94" r="6"/><circle cx="162" cy="114" r="6"/><circle cx="162" cy="134" r="6"/></g>',
+ b:'<path d="M46 20H108Q152 22 152 62 152 86 130 96 160 106 160 138 158 180 110 182H46z" fill="#26358f"/><path d="M78 48H102Q120 48 120 65T102 82H78zM78 110H106Q126 110 126 131T106 154H78z" fill="#fff0b8"/>',
+ libro:'<path d="M100 60Q64 34 14 46V164Q64 152 100 178 136 152 186 164V46Q136 34 100 60z" fill="#22527a"/><path d="M100 68Q66 46 26 54V150Q66 142 100 164 134 142 174 150V54Q134 46 100 68z" fill="#fffaf0"/><path d="M100 68V164M42 76Q66 72 86 84M42 98Q66 94 86 106M42 120Q66 116 86 128M158 76Q134 72 114 84M158 98Q134 94 114 106M158 120Q134 116 114 128" stroke="#22527a" stroke-width="5" fill="none" stroke-linecap="round"/>'
+};
+function emblema(e){return '<svg viewBox="0 0 200 200" aria-hidden="true">'+dib[e]+'</svg>'}
+function $(i){return document.getElementById(i)}
+var a=$('a'),act=null,cap=0,turno=0,intento=0,reloj=0,activo=false,ultimo=0,desde=0;
+function leer(k){try{return JSON.parse(localStorage.getItem('radio-'+k))}catch(e){return null}}
+function guardar(k,v){try{localStorage.setItem('radio-'+k,JSON.stringify(v))}catch(e){}}
+function esNov(x){return !!x.max}
+function valido(x,k){return k>=1&&k<=x.max&&x.saltar.indexOf(k)<0}
+function mover(x,k,s){do{k+=s}while(k>=1&&k<=x.max&&!valido(x,k));return valido(x,k)?k:0}
+function boton(x){var b=document.createElement('button');b.type='button';b.className='e';b.id='b-'+x.id;b.style.background=x.c+' linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,0) 45%,rgba(0,0,0,.22))';
+ var t=document.createElement('b');t.textContent=x.n;var s=document.createElement('span');s.textContent=x.d;b.appendChild(t);b.appendChild(s);var f=document.createElement('em');f.innerHTML=emblema(x.e);b.insertBefore(f,t);b.appendChild(document.createElement('i'));
+ b.onclick=function(){elegir(x)};return b}
+novelas.forEach(function(x){$('novelas').appendChild(boton(x))});
+radios.forEach(function(x){$(x.mas?'otras':'radios').appendChild(boton(x))});
+$('vermas').onclick=function(){var o=$('otras');o.hidden=!o.hidden;this.textContent=o.hidden?'Más estaciones':'Menos estaciones';this.setAttribute('aria-expanded',!o.hidden);if(!o.hidden)o.scrollIntoView({block:'end'})};
+function decir(t){$('como').textContent=t}
+function guardaPos(){if(act&&esNov(act)&&a.currentTime>0)guardar(act.id,{cap:cap,t:Math.floor(a.currentTime)})}
+function elegir(x){guardaPos();act=x;intento=0;desde=0;if(esNov(x)){var g=leer(x.id);cap=g&&valido(x,g.cap)?g.cap:1;desde=g&&g.cap===cap?Math.max(0,(g.t||0)-5):0}tocar()}
+var marcas='';for(var m=0;m<41;m++)marcas+='<i class="'+(m%5?'':'l')+'" style="left:'+(2+m*2.4)+'%"></i>';$('cuadro').insertAdjacentHTML('afterbegin',marcas);
+function fondo(e){$('escena').innerHTML='<defs><linearGradient id="luz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd25e"/><stop offset="1" stop-color="#f58a2c"/></linearGradient></defs><rect width="700" height="250" fill="url(#luz)"/><g transform="translate(0 -20)">'+suelo+'</g><rect y="209" width="700" height="41" fill="'+D+'"/>';$('sello').innerHTML=emblema(e)}
+var visto='';
+function pintar(){
+ var es=act?act.e:'nada';if(es!==visto){visto=es;fondo(es)}
+ document.body.classList.toggle('viva',activo);
+ $('aguja').style.left=act?(8+novelas.concat(radios).indexOf(act)*8.4)+'%':'4%';
+ novelas.concat(radios).forEach(function(x){$('b-'+x.id).classList.toggle('on',x===act);$('b-'+x.id).setAttribute('aria-pressed',x===act)});
+ var nov=act&&esNov(act);$('antes').hidden=$('sigue').hidden=!nov;
+ if(nov){$('antes').disabled=!mover(act,cap,-1);$('sigue').disabled=!mover(act,cap,1)}
+ $('que').textContent=act?act.n:'Mi radio';$('cual').textContent=act?(nov?'Capítulo '+cap:act.d):'';
+ $('parar').disabled=!act;$('parar').textContent=activo||!act?'PAUSA':'ESCUCHAR';$('parar').className=activo?'rojo':'';
+ if(act&&'mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:act.n+(nov?', capítulo '+cap:''),artist:act.d});
+}
+function vigilar(ms){clearTimeout(reloj);var t=turno;reloj=setTimeout(function(){if(t===turno&&activo)fallo()},ms)}
+function tocar(){
+ turno++;var t=turno;activo=true;
+ /*VISTA*/a.src=esNov(act)?act.url(cap):act.u[intento%act.u.length];
+ pintar();decir(intento?'Intentando otra vez…':'Conectando, espera un momento…');vigilar(20000);
+ var p=a.play();if(p&&p.catch)p.catch(function(e){if(t!==turno||!activo)return;if(e.name==='NotAllowedError'){detener('Toca ESCUCHAR para empezar')}else if(e.name!=='AbortError')fallo()});
+}
+var enEspera=0;
+function fallo(){if(!activo||enEspera===turno)return;enEspera=turno;clearTimeout(reloj);
+ if(intento>=3){detener('No se pudo conectar. Prueba otra o intenta más tarde.');return}
+ intento++;if(act&&esNov(act)&&a.currentTime>0)desde=a.currentTime;decir('Intentando otra vez…');var t=turno;setTimeout(function(){if(t===turno&&activo)tocar()},1500)}
+function detener(m){guardaPos();turno++;activo=false;clearTimeout(reloj);a.pause();if(act&&!esNov(act)){a.removeAttribute('src');a.load()}pintar();decir(m||'En pausa')}
+function cambiar(s){if(!act||!esNov(act))return;var k=mover(act,cap,s);if(!k)return;cap=k;desde=0;intento=0;guardar(act.id,{cap:cap,t:0});tocar()}
+$('parar').onclick=function(){if(activo)detener();else if(act){if(esNov(act))elegir(act);else{intento=0;tocar()}}};
+$('antes').onclick=function(){cambiar(-1)};$('sigue').onclick=function(){cambiar(1)};
+a.addEventListener('loadedmetadata',function(){if(act&&esNov(act)&&desde>0){try{a.currentTime=desde}catch(e){}desde=0}});
+a.addEventListener('playing',function(){if(!activo)return;clearTimeout(reloj);intento=0;decir('Sonando ahora')});
+a.addEventListener('waiting',function(){if(activo){decir('Cargando…');vigilar(20000)}});
+a.addEventListener('error',function(){if(activo&&a.getAttribute('src'))fallo()});
+a.addEventListener('pause',function(){if(activo&&!a.ended&&a.readyState>2){var t=turno;setTimeout(function(){if(t===turno&&activo&&a.paused&&!a.ended)detener()},400)}});
+a.addEventListener('ended',function(){if(!activo)return;if(esNov(act)){if(mover(act,cap,1))cambiar(1);else{act&&guardar(act.id,{cap:1,t:0});a.removeAttribute('src');detener('Terminó la radionovela')}}else fallo()});
+a.addEventListener('timeupdate',function(){var n=Date.now();if(n-ultimo>5000){ultimo=n;guardaPos()}});
+window.addEventListener('pagehide',guardaPos);
+if('mediaSession' in navigator)try{navigator.mediaSession.setActionHandler('nexttrack',function(){cambiar(1)});navigator.mediaSession.setActionHandler('previoustrack',function(){cambiar(-1)});navigator.mediaSession.setActionHandler('play',function(){if(act&&!activo)$('parar').click()});navigator.mediaSession.setActionHandler('pause',function(){if(activo)detener()})}catch(e){}
+var vol=leer('vol');if(!(vol>=.1&&vol<=1))vol=.8;
+function volumen(v){vol=Math.min(1,Math.max(.1,Math.round(v*10)/10));a.volume=vol;guardar('vol',vol);$('menos').disabled=vol<=.1;$('mas').disabled=vol>=1}
+$('menos').onclick=function(){volumen(vol-.1);decir('Volumen '+Math.round(vol*10)+' de 10')};
+$('mas').onclick=function(){volumen(vol+.1);decir('Volumen '+Math.round(vol*10)+' de 10')};
+a.volume=.5;setTimeout(function(){var apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(!apple&&Math.abs(a.volume-.5)<.01){$('menos').hidden=$('mas').hidden=false;$('nota').hidden=true;volumen(vol)}},60);
+pintar();
+})();
+</script></body></html>
