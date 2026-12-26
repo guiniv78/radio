@@ -56,20 +56,28 @@ h2{margin:4px 0 12px;font:400 25px/1.1 "Alfa Slab One",Rockwell,Georgia,serif;co
 .e.on,.e:active{transform:translateY(7px);box-shadow:0 2px 0 rgba(20,6,0,.75)}
 .e.on{outline:5px solid #ffd96b}
 .e.on i{background:#ffe27a;box-shadow:0 0 16px 6px rgba(255,214,90,.85)}
-@media(max-width:600px){body{font-size:18px}#vidrio{height:200px}#letras{left:14px;right:126px;top:12px}#sello{width:112px;height:112px;right:8px;top:12px}#que{font-size:28px}#cual{font-size:17px}#como{font-size:16px}#abajo{gap:10px;flex-wrap:wrap}#abajo button{font-size:17px;min-height:60px;flex-basis:28%}#abajo #parar{font-size:18px}#nota{font-size:16px}.g{gap:18px 12px}.e em{width:112px;height:112px}.e b{font-size:19px}.e span{font-size:16px}.tres{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:900px) and (orientation:landscape){body{display:flex;align-items:flex-start}#frente{width:46%;height:100vh;display:flex;align-items:center}#frente>div{width:100%}main{width:54%;margin:0}.e b{font-size:21px}.e span{font-size:17px}.e em{width:120px;height:120px}#vidrio{height:340px}#letras{right:22px}#sello{width:150px;height:150px;top:auto;bottom:54px}#abajo{flex-wrap:wrap}#abajo button{flex-basis:28%}}
+#frente{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:14px}
+#vidrio{height:118px;border-width:6px;border-radius:20px}
+#sello{width:84px;height:84px;top:4px;right:12px}
+#letras{top:8px;left:16px;right:110px}
+#que{font-size:30px}#cual{display:inline;font-size:18px;margin:0 10px 0 0}#como{display:inline;font-size:17px;margin:0}
+#cuadro{height:20px}#cuadro i{height:7px}#cuadro i.l{height:13px}
+#abajo{margin-top:8px}#abajo button{min-height:54px;font-size:19px}#abajo #parar{font-size:21px}
+main{padding-top:8px}h2{font-size:21px;margin:2px 0 6px}.g{gap:15px 14px}.g+h2{margin-top:16px}
+.e{padding:7px 8px 8px}.e em{width:102px;height:102px;margin-bottom:4px}.e b{font-size:22px}.e span{font-size:17px;margin-top:1px}
+#balas{margin-top:20px}
+@media(max-width:600px){body{font-size:18px}#vidrio{height:112px}#letras{left:12px;right:90px;top:8px}#sello{width:76px;height:76px;right:8px;top:6px}#que{font-size:23px}#cual{font-size:16px}#como{font-size:15px}#abajo{gap:10px;flex-wrap:wrap}#abajo button{font-size:17px;min-height:50px;flex-basis:28%}#abajo #parar{font-size:18px}#nota{font-size:16px}.g{gap:18px 12px}.e em{width:92px;height:92px}.e b{font-size:19px}.e span{font-size:16px}.tres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px) and (orientation:landscape){body{display:flex;align-items:flex-start}#frente{width:46%;height:100vh;display:flex;align-items:center}#frente>div{width:100%}main{width:54%;margin:0}.e b{font-size:21px}.e span{font-size:17px}.e em{width:92px;height:92px}#vidrio{height:300px}#letras{right:22px}#que{font-size:38px}#cual,#como{display:block}#sello{width:150px;height:150px;top:auto;bottom:54px}#abajo{flex-wrap:wrap}#abajo button{flex-basis:28%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="frente"><div>
-<div id="vidrio"><svg id="escena" viewBox="0 0 700 250" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
+<div id="vidrio"><svg id="escena" viewBox="0 0 700 250" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div id="sello" aria-hidden="true"></div>
 <div id="letras"><div id="que">Mi radio</div><div id="cual"></div><div id="como" role="status">Toca un botón</div></div>
 <div id="cuadro" aria-hidden="true"><div id="aguja"></div></div></div>
 <div id="abajo"><button id="antes" type="button" hidden>Capítulo anterior</button><button id="parar" type="button" disabled>PAUSA</button><button id="sigue" type="button" hidden>Capítulo siguiente</button><button id="menos" type="button" hidden>Volumen −</button><button id="mas" type="button" hidden>Volumen +</button></div>
-<div id="balas" aria-hidden="true"></div>
-<div id="nota">Volumen: usa los botones de un lado del iPad</div>
 </div></div>
-<main><h2>Radionovelas</h2><div class="g" id="novelas"></div><h2>Estaciones en vivo</h2><div class="g tres" id="radios"></div><button id="vermas" type="button" aria-expanded="false">Más estaciones</button><div class="g tres" id="otras" hidden></div></main>
+<main><h2>Radionovelas</h2><div class="g" id="novelas"></div><h2>Estaciones en vivo</h2><div class="g tres" id="radios"></div><button id="vermas" type="button" aria-expanded="false">Más estaciones</button><div class="g tres" id="otras" hidden></div><div id="balas" aria-hidden="true"></div><div id="nota">Volumen: usa los botones de un lado del iPad</div></main>
 <audio id="a" preload="none"></audio>
 <script>
 (function(){
