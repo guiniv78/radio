@@ -66,8 +66,12 @@ h2{margin:4px 0 12px;font:400 25px/1.1 "Alfa Slab One",Rockwell,Georgia,serif;co
 main{padding-top:8px}h2{font-size:21px;margin:2px 0 6px}.g{gap:15px 14px}.g+h2{margin-top:16px}
 .e{padding:7px 8px 8px}.e em{width:102px;height:102px;margin-bottom:4px}.e b{font-size:22px}.e span{font-size:17px;margin-top:1px}
 #balas{margin-top:20px}
-@media(max-width:600px){body{font-size:18px}#vidrio{height:112px}#letras{left:12px;right:90px;top:8px}#sello{width:76px;height:76px;right:8px;top:6px}#que{font-size:23px}#cual{font-size:16px}#como{font-size:15px}#abajo{gap:10px;flex-wrap:wrap}#abajo button{font-size:17px;min-height:50px;flex-basis:28%}#abajo #parar{font-size:18px}#nota{font-size:16px}.g{gap:18px 12px}.e em{width:92px;height:92px}.e b{font-size:19px}.e span{font-size:16px}.tres{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:900px) and (orientation:landscape){body{display:flex;align-items:flex-start}#frente{width:46%;height:100vh;display:flex;align-items:center}#frente>div{width:100%}main{width:54%;margin:0}.e b{font-size:21px}.e span{font-size:17px}.e em{width:92px;height:92px}#vidrio{height:300px}#letras{right:22px}#que{font-size:38px}#cual,#como{display:block}#sello{width:150px;height:150px;top:auto;bottom:54px}#abajo{flex-wrap:wrap}#abajo button{flex-basis:28%}}
+#abajo{align-items:center}
+#abajo #parar{flex:2 1 0;max-width:420px;min-height:84px;font-size:32px;border-radius:22px;border:4px solid #fff}
+#abajo #parar:not(.rojo):not(:disabled){background:#1f8a3b linear-gradient(#35ad54,#176b2d);color:#fff;box-shadow:0 7px 0 #0c4219}
+#parar svg{width:32px;height:32px;fill:currentColor;vertical-align:-4px;margin-right:12px}
+@media(max-width:600px){body{font-size:18px}#vidrio{height:112px}#letras{left:12px;right:90px;top:8px}#sello{width:76px;height:76px;right:8px;top:6px}#que{font-size:23px}#cual{font-size:16px}#como{font-size:15px}#abajo{gap:10px;flex-wrap:wrap}#abajo button{font-size:17px;min-height:50px;flex-basis:28%}#abajo #parar{font-size:23px;min-height:70px;flex:1 1 40%}#parar svg{width:22px;height:22px;margin-right:7px;vertical-align:-3px}#abajo #antes,#abajo #sigue{flex:1 1 22%;font-size:15px}#nota{font-size:16px}.g{gap:18px 12px}.e em{width:92px;height:92px}.e b{font-size:19px}.e span{font-size:16px}.tres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px) and (orientation:landscape){body{display:flex;align-items:flex-start}#frente{width:46%;height:100vh;display:flex;align-items:center}#frente>div{width:100%}main{width:54%;margin:0}.e b{font-size:21px}.e span{font-size:17px}.e em{width:92px;height:92px}#vidrio{height:300px}#letras{right:22px}#que{font-size:38px}#cual,#como{display:block}#sello{width:150px;height:150px;top:auto;bottom:54px}#abajo{flex-wrap:wrap}#abajo button{flex-basis:28%}#abajo #parar{flex:1 1 100%;max-width:none;min-height:96px;order:-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="frente"><div>
@@ -145,7 +149,7 @@ function pintar(){
  var nov=act&&esNov(act);$('antes').hidden=$('sigue').hidden=!nov;
  if(nov){$('antes').disabled=!mover(act,cap,-1);$('sigue').disabled=!mover(act,cap,1)}
  $('que').textContent=act?act.n:'Mi radio';$('cual').textContent=act?(nov?'Capítulo '+cap:act.d):'';
- $('parar').disabled=!act;$('parar').textContent=activo||!act?'PAUSA':'ESCUCHAR';$('parar').className=activo?'rojo':'';
+ $('parar').disabled=!act;$('parar').innerHTML=activo||!act?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h6v20H4zM14 2h6v20h-6z"/></svg>PAUSA':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 1L22 12 5 23z"/></svg>ESCUCHAR';$('parar').className=activo?'rojo':'';
  if(act&&'mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:act.n+(nov?', capítulo '+cap:''),artist:act.d});
 }
 function vigilar(ms){clearTimeout(reloj);var t=turno;reloj=setTimeout(function(){if(t===turno&&activo)fallo()},ms)}
