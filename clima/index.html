@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<title>Clima</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' blob: data:;connect-src https://clima-60a2b-default-rtdb.firebaseio.com https://*.firebaseio.com;base-uri 'none';form-action 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Clima">
+<link rel="apple-touch-icon" href="icono.png"><link rel="icon" href="icono.png">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#e8f3fb;color:#23201a;font:20px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;border-radius:16px;background:#f2b632;min-height:56px;padding:8px 20px;font-weight:700;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.5}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #23201a;outline-offset:2px}
+button.sec{background:#e9dfc6}
+#puerta{max-width:460px;margin:auto;padding:calc(48px + env(safe-area-inset-top,0px)) 20px 40px}
+h1{margin:0 0 20px;font-size:38px;line-height:1.1}
+label{display:block;margin:0 0 16px;font-weight:600}
+input[type=text],input[type=password]{display:block;width:100%;min-height:56px;margin-top:6px;padding:8px 14px;border:2px solid #cdbf9b;border-radius:14px;background:#fff}
+.rec{display:flex;gap:12px;align-items:center;font-weight:500}.rec input{width:28px;height:28px;flex:none}
+#puerta #entrar{background:#1f6fb8;color:#fff}#puerta button{width:100%;margin-bottom:12px}
+.aviso{min-height:28px;color:#a32017;font-weight:600}
+#chat{height:100%;display:flex;flex-direction:column}
+header{display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:#f2b632}
+header b{flex:1;font-size:24px}header button{min-height:48px;padding:6px 14px;background:#fff3cf;font-size:18px}
+#lista{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 12px}
+.m{max-width:82%;width:-webkit-fit-content;width:fit-content;margin:0 0 10px;padding:10px 14px;border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18);overflow-wrap:anywhere;white-space:pre-wrap}
+.m.yo{margin-left:auto;background:#ffe39a}
+.m small{display:block;font-size:14px;color:#5e5646;white-space:normal}
+.m img{display:block;max-width:100%;max-height:60vh;border-radius:12px;margin:4px 0}
+.m .q{min-height:36px;padding:2px 12px;margin-top:6px;font-size:15px;background:#c9362b;color:#fff}
+#estado{padding:0 14px;font-size:16px;min-height:24px;color:#7a2a12}
+form{display:flex;gap:8px;align-items:flex-end;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:#efe5cb}
+textarea{flex:1;min-width:0;min-height:56px;max-height:150px;padding:13px;border:2px solid #cdbf9b;border-radius:16px;background:#fff;resize:none}
+form button{padding:8px 14px}
+#menu{padding:12px;background:#fff3cf;display:flex;flex-wrap:wrap;gap:10px}
+#clave.tapa{-webkit-text-security:disc}
+header{background:#0b6b5d;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:1}
+header button{background:rgba(255,255,255,.18);color:#fff}
+#cara{width:48px;height:48px;border-radius:50%;background:#ffd98a;color:#0b4a41;font-size:25px;font-weight:800;line-height:48px;text-align:center;flex:none}
+header b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#lista{background:#efe7da radial-gradient(circle at 12px 12px,#e2d7c4 2px,rgba(0,0,0,0) 2.5px) 0 0/34px 34px}
+.m{position:relative;font-size:21px;border-radius:4px 18px 18px 18px;padding:9px 13px 7px}
+.m.yo{background:#d3f5c6;border-radius:18px 4px 18px 18px}
+.m small{text-align:right;margin-top:2px}
+.dia{width:-webkit-fit-content;width:fit-content;margin:8px auto 14px;padding:4px 14px;border-radius:12px;background:#fffaf0;color:#5e5646;font-size:15px;font-weight:600}
+#vacio{margin:18vh auto 0;max-width:290px;text-align:center;color:#5e5646}
+#antes{display:block;margin:0 auto 14px;min-height:44px;font-size:17px;background:#fffaf0}
+#estado{background:#efe7da}
+form{background:#efe7da}
+textarea{border:0;border-radius:28px;padding:14px 20px;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+form button{width:58px;height:58px;padding:0;border-radius:50%;flex:none;line-height:0}
+form button svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#enviar{background:#0b8a6f;color:#fff}form button.sec{background:#fff;color:#0b6b5d;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+</style></head><body>
+<div id="puerta"><h1>Clima</h1>
+<label>Tu nombre<input id="nombre" type="text" maxlength="20" autocomplete="off"></label>
+<label>Clave<input id="clave" class="tapa" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+<label class="rec"><input id="recordar" type="checkbox"><span>Recordar en este teléfono (abre sin pedir la clave)</span></label>
+<button id="entrar" type="button">Entrar</button><button id="ver" type="button" class="sec">Ver la clave</button>
+<div id="error" class="aviso" role="alert"></div></div>
+<div id="chat" hidden><header><div id="cara" aria-hidden="true">C</div><b id="quien">Clima</b><button id="mas" type="button">Opciones</button><button id="cerrar" type="button">Cerrar</button></header>
+<div id="menu" hidden><button id="todo" type="button" class="sec">Borrar todo</button><button id="olvidar" type="button" class="sec">Olvidar la clave aquí</button></div>
+<div id="lista"><button id="antes" type="button" hidden>Ver mensajes anteriores</button><div id="vacio" hidden>Todavía no hay mensajes. Escribe el primero aquí abajo.</div></div><div id="estado" role="status"></div>
+<form id="f"><input id="foto" type="file" accept="image/*" hidden><button id="bfoto" type="button" class="sec" aria-label="Mandar foto"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.600"/></svg></button><textarea id="texto" rows="1" maxlength="3000" aria-label="Mensaje" placeholder="Mensaje"></textarea><button id="enviar" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-5 16-4-6zM11 14l9-10"/></svg></button></form></div>
+<script>
+(function(){
+'use strict';
+var BASE='https://clima-60a2b-default-rtdb.firebaseio.com';
+var SAL='notas-familia-2026-v1',VUELTAS=600000,MAX=150;
+function $(i){return document.getElementById(i)}
+var llave=null,sala='',es=null,msjs={},urls={},oculto=0,turno=0,enviando=false;
+function leer(k){try{return localStorage.getItem('n-'+k)}catch(e){return null}}
+function poner(k,v){try{v===null?localStorage.removeItem('n-'+k):localStorage.setItem('n-'+k,v)}catch(e){}}
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+function a64(b){var u=new Uint8Array(b),s='';for(var i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+function de64(t){var s=atob(t),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+var yo=leer('id');if(!yo){yo=hex(crypto.getRandomValues(new Uint8Array(8)));poner('id',yo)}
+$('nombre').value=leer('nombre')||'';
+async function derivar(c){
+ var e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(c.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')),'PBKDF2',false,['deriveBits']);
+ var b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(SAL),iterations:VUELTAS},k,512);
+ return {sala:hex(b.slice(32)),llave:await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt'])}}
+async function cifrar(u,k){var iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,u)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return a64(o)}
+async function abrir(t,k){var u=de64(t);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12))}
+function base(fn){return new Promise(function(ok,no){var r=indexedDB.open('notas',1);r.onupgradeneeded=function(){r.result.createObjectStore('k')};r.onerror=function(){no(r.error)};r.onsuccess=function(){var t=r.result.transaction('k','readwrite'),q=fn(t.objectStore('k'));t.oncomplete=function(){r.result.close();ok(q&&q.result)};t.onerror=function(){no(t.error)}}})}
+function url(p){return BASE+'/r/'+sala+p+'.json'}
+async function pedir(p,m,d){var r=await fetch(url(p),{method:m||'GET',body:d===undefined?undefined:JSON.stringify(d),cache:'no-store'});if(!r.ok)throw new Error('red '+r.status);return r.json()}
+function estado(t){$('estado').textContent=t||''}
+function limpiar(){if(es){es.close();es=null}Object.keys(urls).forEach(function(k){URL.revokeObjectURL(urls[k])});urls={};msjs={};Array.prototype.slice.call(document.querySelectorAll('.m,.dia')).forEach(function(x){x.remove()});$('antes').hidden=true;$('vacio').hidden=true;$('quien').textContent='Clima';$('cara').textContent='C';MAX=150}
+function salir(){turno++;limpiar();llave=null;sala='';$('texto').value='';$('clave').value='';$('menu').hidden=true;$('chat').hidden=true;$('puerta').hidden=false;$('clave').classList.add('tapa');$('ver').textContent='Ver la clave';estado('')}
+function dentro(){$('puerta').hidden=true;$('chat').hidden=false;$('clave').value='';conectar()}
+$('entrar').onclick=async function(){
+ var c=$('clave').value,n=$('nombre').value.trim(),e=$('error');e.textContent='';
+ if(!BASE){e.textContent='Todavía falta conectar el servidor.';return}
+ if(!n){e.textContent='Escribe tu nombre.';return}
+ if(c.trim().length<16){e.textContent='La clave debe tener al menos 16 letras. Usa 4 o 5 palabras.';return}
+ this.disabled=true;this.textContent='Abriendo…';
+ try{var d=await derivar(c);llave=d.llave;sala=d.sala;poner('nombre',n);
+  if($('recordar').checked)try{await base(function(s){s.put({llave:llave,sala:sala},'x')})}catch(x){}
+  dentro()}catch(x){e.textContent='No se pudo abrir. Intenta otra vez.'}
+ this.disabled=false;this.textContent='Entrar'};
+$('clave').onkeydown=function(e){if(e.key==='Enter')$('entrar').click()};
+$('ver').onclick=function(){var c=$('clave'),v=c.classList.contains('tapa');c.classList.toggle('tapa',!v);this.textContent=v?'Ocultar la clave':'Ver la clave'};
+$('cerrar').onclick=salir;$('mas').onclick=function(){$('menu').hidden=!$('menu').hidden};
+$('olvidar').onclick=async function(){try{await base(function(s){s.delete('x')})}catch(e){}$('recordar').checked=false;salir()};
+function conectar(){
+ if(es)es.close();var t=turno;estado('Conectando…');
+ es=new EventSource(url('/m')+'?orderBy=%22%24key%22&limitToLast='+MAX);
+ es.onopen=function(){if(t===turno)estado('')};
+ es.onerror=function(){if(t!==turno)return;estado('Sin conexión. Intentando otra vez…');if(es&&es.readyState===2){var x=es;setTimeout(function(){if(t===turno&&es===x)conectar()},4000)}};
+ var cb=function(e){var d=JSON.parse(e.data);if(!d||t!==turno)return;var p=d.path.replace(/^\//,'');
+  if(!p){if(e.type==='put'){var n=d.data||{};Object.keys(msjs).forEach(function(k){if(!(k in n))quitar(k)})}Object.keys(d.data||{}).forEach(function(k){d.data[k]===null?quitar(k):agregar(k,d.data[k])});ordenar()}
+  else if(d.data===null)quitar(p);else agregar(p,d.data)};
+ es.addEventListener('put',cb);es.addEventListener('patch',cb);
+ es.addEventListener('cancel',function(){if(t===turno)estado('El servidor no dio permiso.')});
+}
+function quitar(k){var m=msjs[k];if(m){m.remove();delete msjs[k]}if(urls[k]){URL.revokeObjectURL(urls[k]);delete urls[k]}ordenar()}
+function ordenar(){
+ var n=Object.keys(msjs).length;$('vacio').hidden=n>0;$('antes').hidden=n<MAX;
+ Array.prototype.slice.call(document.querySelectorAll('.dia')).forEach(function(x){x.remove()});var u='',otro=null;
+ Object.keys(msjs).sort().forEach(function(k){var c=msjs[k];if(!c._h)return;if(c._n&&!c.classList.contains('yo'))otro=c._n;
+  var f=new Date(c._h),h=new Date(),a=new Date();a.setDate(a.getDate()-1);var t=f.toDateString()===h.toDateString()?'Hoy':f.toDateString()===a.toDateString()?'Ayer':f.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+  if(t!==u){u=t;var d=document.createElement('div');d.className='dia';d.textContent=t;$('lista').insertBefore(d,c)}});
+ if(otro){$('quien').textContent=otro;$('cara').textContent=Array.from(otro)[0].toUpperCase()}}
+$('antes').onclick=function(){MAX+=150;conectar()};
+function abajo(){var l=$('lista');l.scrollTop=l.scrollHeight}
+function agregar(k,v){
+ if(msjs[k]||typeof v!=='string')return;var L=$('lista'),pegado=L.scrollHeight-L.scrollTop-L.clientHeight<120,c=document.createElement('div');c.className='m';msjs[k]=c;
+ var sig=Object.keys(msjs).filter(function(x){return x>k}).sort()[0];L.insertBefore(c,sig?msjs[sig]:null);
+ var t=turno,kk=llave;
+ abrir(v,kk).then(async function(b){
+  var d=JSON.parse(new TextDecoder().decode(b));if(t!==turno)return;var mio=d.i===yo;if(mio)c.classList.add('yo');
+  if(d.f){var im=document.createElement('img');im.alt='Foto de '+d.n;c.appendChild(im);
+   pedir('/f/'+d.f).then(function(x){if(!x)throw 0;return abrir(x,kk)}).then(function(y){if(t!==turno||!msjs[k])return;urls[k]=URL.createObjectURL(new Blob([y],{type:'image/jpeg'}));im.onload=function(){if(pegado||mio)abajo()};im.src=urls[k]}).catch(function(){im.alt='No se pudo cargar la foto'})}
+  if(d.t){var p=document.createElement('div');p.textContent=d.t;c.appendChild(p)}
+  var s=document.createElement('small');s.textContent=new Date(d.h).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});c.appendChild(s);c._h=d.h;c._n=d.n;ordenar();
+  if(mio)c.onclick=function(e){if(e.target.tagName==='BUTTON')return;var q=c.querySelector('.q');if(q){q.remove();return}q=document.createElement('button');q.className='q';q.type='button';q.textContent='Borrar para los dos';
+   q.onclick=async function(){q.disabled=true;try{if(d.f)await pedir('/f/'+d.f,'DELETE');await pedir('/m/'+k,'DELETE');quitar(k)}catch(x){q.disabled=false;estado('No se pudo borrar.')}};c.appendChild(q)};
+  if(pegado||mio)abajo()
+ }).catch(function(){c.textContent='Mensaje que no se pudo abrir'})}
+async function mandar(d){d.i=yo;d.n=leer('nombre')||'';d.h=Date.now();var c=await cifrar(new TextEncoder().encode(JSON.stringify(d)),llave);var r=await pedir('/m','POST',c);agregar(r.name,c)}
+$('f').onsubmit=async function(e){e.preventDefault();var x=$('texto').value.trim();if(!x||enviando)return;enviando=true;$('enviar').disabled=true;
+ try{await mandar({t:x});if($('texto').value.trim()===x)$('texto').value='';estado('')}catch(y){estado('No se envió. Revisa tu internet y toca Enviar otra vez.')}enviando=false;$('enviar').disabled=false};
+$('bfoto').onclick=function(){$('foto').click()};
+$('foto').onchange=async function(){var a=this.files[0];this.value='';if(!a||!llave)return;estado('Enviando foto…');$('bfoto').disabled=true;
+ try{var u=URL.createObjectURL(a),im=new Image();await new Promise(function(ok,no){im.onload=ok;im.onerror=no;im.src=u});
+  var z=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas'),b,q=.8;
+  do{c.width=Math.round(im.naturalWidth*z);c.height=Math.round(im.naturalHeight*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);b=await new Promise(function(ok){c.toBlob(ok,'image/jpeg',q)});q-=.12;if(q<.4){q=.7;z*=.7}}while(b.size>450000);
+  URL.revokeObjectURL(u);var r=await pedir('/f','POST',await cifrar(new Uint8Array(await new Response(b).arrayBuffer()),llave));await mandar({f:r.name});estado('')
+ }catch(e){estado('No se pudo enviar la foto.')}$('bfoto').disabled=false};
+var arma=0;
+$('todo').onclick=async function(){var b=this;if(Date.now()-arma>5000){arma=Date.now();b.textContent='¿Seguro? Toca otra vez';setTimeout(function(){b.textContent='Borrar todo'},5000);return}
+ arma=0;try{await pedir('','DELETE');Object.keys(msjs).forEach(quitar);$('menu').hidden=true;estado('Se borró todo.')}catch(e){estado('No se pudo borrar.')}b.textContent='Borrar todo'};
+document.addEventListener('visibilitychange',async function(){
+ if(document.hidden){oculto=Date.now();return}
+ if(!llave)return;if(Date.now()-oculto>120000){salir();recordado()}else if(!es||es.readyState===2)conectar()});
+async function recordado(){if(!BASE)return;try{var x=await base(function(s){return s.get('x')});if(x&&x.llave){llave=x.llave;sala=x.sala;$('recordar').checked=true;dentro()}}catch(e){}}
+recordado();
+})();
+</script></body></html>
